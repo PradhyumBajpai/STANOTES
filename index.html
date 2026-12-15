@@ -2,15 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>KENOTE</title>
-<meta name="claude:search" content="KENOTE is a notes app for writing, pasting and keeping notes. You can open text files, paste text or images, tape photos onto a note, search and pin. Each note shows a recall score from the forgetting curve, and a REMEMBERME sort resurfaces notes you haven’t seen in a while. You can also sort by latest, oldest, biggest and shortest. It looks like a cool lab notebook on graph paper in black and white by default with custom color schemes. You can attach and drag photos, files and links anywhere on a note, write LaTeX math and code blocks, search by meaning, encrypt notes with a passphrase, and export PNG or PDF. Made by Pradhyum Bajpai.">
+<title>STANOTES</title>
+<meta name="claude:search" content="STANOTES is a notes app for writing, pasting and keeping notes. You can open text files, paste text or images, tape photos onto a note, search and pin. Each note shows a recall score from the forgetting curve, and a MEMORECALL sort resurfaces notes you haven’t seen in a while. You can also sort by latest, oldest, biggest and shortest. It looks like a cool lab notebook on graph paper in black and white by default with custom color schemes. You can place photos, files and links inside the text, with code and LaTeX math rendering automatically, tick checkbox tasks, search by meaning, encrypt notes with a passphrase, and download PNG, PDF or text. Made by Pradhyum Bajpai.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;700;800&family=Kalam:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#fff;--card:#F2F2F2;--ink:#000;--mute:#595959;--line:#CFCFCF;--hot:#000;--hotink:#fff;
---ui:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;--write:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+--ui:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;--write:'Kalam','Segoe Print','Comic Sans MS',cursive;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#000;--card:#0E0E0E;--ink:#fff;--mute:#9C9C9C;--line:#363636;--hot:#fff;--hotink:#000;color-scheme:dark}}
 :root[data-theme="dark"]{--paper:#000;--card:#0E0E0E;--ink:#fff;--mute:#9C9C9C;--line:#363636;--hot:#fff;--hotink:#000;color-scheme:dark}
@@ -122,6 +122,23 @@ body.drag::after{content:"Drop text files or photos";position:fixed;inset:0;disp
 #about:not([hidden]) :is(h2,.lead,dt,dd,.by,.sig){animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
 @media(max-width:760px){.act{padding:8px 7px;font-size:13px}.bar{gap:2px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+:root{--code:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace}
+.logo .k2{margin-left:2px;animation-delay:.28s}
+.page{max-width:1200px;display:grid;grid-template-columns:1fr 1fr;column-gap:40px;align-content:start}
+.title{grid-column:1/-1}.shots{display:none}
+.body{grid-column:1;font-size:21px;line-height:1.75}
+.live{grid-column:2;display:flow-root;border-left:2px dashed var(--line);padding:0 0 40px 32px;min-width:0}
+.live::before{content:"Live view";display:block;font:700 12px var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+.live p,.pv .tx p{font-family:var(--write);font-size:20px;line-height:1.75;margin:0 0 14px;word-break:break-word}
+.tk{display:flex;gap:10px;align-items:flex-start;margin:0 0 8px;font-family:var(--write);font-size:20px;line-height:1.5;cursor:pointer}
+.tk input{width:22px;height:22px;margin-top:3px;accent-color:var(--ink);flex:none}.tk .dn{text-decoration:line-through;color:var(--mute)}
+.cb{display:flow-root;clear:both}.cb pre,.cb code{font-family:var(--code)}
+.ph{margin:6px 0 14px}.ph img{display:block;width:100%;height:auto;border:2px solid var(--ink)}
+.ph.full{clear:both}.ph.left{float:left;width:min(280px,45%);margin:6px 22px 10px 0}.ph.right{float:right;width:min(280px,45%);margin:6px 0 10px 22px}
+.ph figcaption{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.ph figcaption button{font-size:12px;font-weight:700;border:2px solid var(--ink);padding:3px 7px}.ph figcaption button:hover{background:var(--ink);color:var(--paper)}
+.fc{clear:both;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;border:2px solid var(--ink);padding:10px 12px;margin:0 0 14px;background:var(--card)}.fc b{font-size:15px}.fc span{flex:1;min-width:0;font-size:13px;color:var(--mute);word-break:break-all}.fc .fb{display:flex;gap:6px}.fc .btn{flex:none;padding:6px 10px;font-size:13px}
+@media(max-width:1000px){.page{grid-template-columns:1fr}.body,.live{grid-column:1}.body{min-height:32vh}.live{border-left:0;border-top:2px dashed var(--line);padding:18px 0 40px;margin-top:20px}}
+@media(max-width:760px){.bar{flex-wrap:wrap}}
 </style>
 <script>var KS=String.fromCharCode(36);window.MathJax={tex:{inlineMath:[[KS,KS]],displayMath:[[KS+KS,KS+KS]],processEscapes:true},svg:{fontCache:'none'},startup:{typeset:false}};</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
@@ -131,40 +148,41 @@ body.drag::after{content:"Drop text files or photos";position:fixed;inset:0;disp
 <body>
 <div id="app" data-view="list">
 <aside>
-  <div class="brand"><div class="logo"><span class="k">KEN</span><span class="n">NOTE</span></div><button class="sq" id="theme" aria-label="Switch theme">◐</button></div>
+  <div class="brand"><div class="logo"><span class="k">STA</span><span class="n">N</span><span class="k k2">OTES</span></div><button class="sq" id="theme" aria-label="Switch theme">◐</button></div>
   <input class="search" id="q" type="search" placeholder="Search your notes" aria-label="Search notes">
   <button class="btn main" id="new">+ New note</button>
   <div class="row"><button class="btn" id="open">Open file</button><button class="btn" id="paste">Paste</button><button class="btn" id="sem" aria-pressed="false" title="Search by meaning">Meaning</button></div>
-  <div class="sorts" id="sorts" role="group" aria-label="Sort notes"><button data-s="latest" class="on">Latest</button><button data-s="oldest">Oldest</button><button data-s="biggest">Biggest</button><button data-s="shortest">Shortest</button><button data-s="remember">REMEMBERME</button></div>
+  <div class="sorts" id="sorts" role="group" aria-label="Sort notes"><button data-s="latest" class="on">Latest</button><button data-s="oldest">Oldest</button><button data-s="biggest">Biggest</button><button data-s="shortest">Shortest</button><button data-s="remember">MEMORECALL</button></div>
   <ul class="list" id="list"></ul>
   <div class="foots"><button class="about-link" id="aboutBtn">About</button><button class="about-link" id="colBtn">Colors</button><button class="about-link" id="lockBtn">Lock</button></div>
 </aside>
 <main id="main">
   <div class="bar">
     <button class="sq back" id="back" aria-label="Back to notes">←</button><div class="sp"></div>
-    <button class="act" id="photo">Attach</button><button class="act" id="link">Link</button><button class="act" id="shareBtn">Share</button><button class="act" id="pinBtn">Pin</button><button class="act" id="delBtn">Delete</button>
+    <button class="act" id="photo">Attach</button><button class="act" id="link">Link</button><button class="act" id="taskBtn">☑ Task</button><button class="act" id="shareBtn">Download</button><button class="act" id="pinBtn">Pin</button><button class="act" id="delBtn">Delete</button>
   </div>
   <div class="scroll"><div class="page">
     <input class="title" id="title" placeholder="Untitled" aria-label="Note title" autocomplete="off">
     <div class="shots" id="shots"></div>
     <textarea class="body" id="body" placeholder="Write, paste, or drop a file anywhere." aria-label="Note text"></textarea>
+    <div class="live" id="live"></div>
   </div><div class="empty"><b>Nothing open.</b>Pick a note, open a file, or start a new one.</div></div>
   <div class="foot"><span id="words">0 words</span><span id="chars">0 characters</span><span class="sp"></span><span id="saved">Saved</span></div>
 </main>
 </div>
-<div class="veil" id="about" hidden><div class="sheet" role="dialog" aria-label="About KENOTE">
+<div class="veil" id="about" hidden><div class="sheet" role="dialog" aria-label="About STANOTES">
   <button class="sq x" id="aboutX" aria-label="Close">×</button>
-  <h2>KEN + NOTE</h2>
-  <p class="lead">A quiet place for the things you know and the things you mean to keep.</p>
+  <h2>STAN + NOTES</h2>
+  <p class="lead">Notes with weight. Notes that stay.</p>
   <dl>
-    <dt>KEN</dt><dd>Old Scots and English for “to know.” Your ken is the reach of what you understand, the horizon of your own mind. What lies inside it is yours. What lies beyond it is still waiting.</dd>
-    <dt>NOTE</dt><dd>A small mark left for your future self: a line, a formula, a sketch, a link, a half-formed idea. A note is how a passing thought becomes something you can find again.</dd>
-    <dt>KENOTE</dt><dd>Together they mean a note of what you know, and a way to keep your ken from shrinking. Every note carries a recall score from the forgetting curve, R = e^(−t/S). The longer you leave one alone, the lower it falls. REMEMBERME brings the quiet ones back into the light.</dd>
-    <dt>Made to feel good</dt><dd>Black and white by default, because words deserve calm. Change the colors and the ink always picks its mathematical opposite, so everything stays readable. Write math in LaTeX, keep code in proper blocks, and drop in photos, files and links wherever you like.</dd>
+    <dt>STAN</dt><dd>From Old English “stān,” a stone: something that holds its place. It is also the modern word for a devoted fan, someone who stays loyal. Here it means both: what is worth keeping, and the care you give it.</dd>
+    <dt>NOTES</dt><dd>The small marks you leave for your future self: a line, a formula, a checklist, a snippet of code, a photo, a link. Notes are how a passing thought becomes something you can find again.</dd>
+    <dt>STANOTES</dt><dd>Two words sharing one N, the way ideas share a thread. Every note carries a recall score from the forgetting curve, R = e^(−t/S): the longer it sits untouched, the lower it falls. MEMORECALL pulls the faded ones back into the light.</dd>
+    <dt>Made to feel good</dt><dd>Black and white by default, because words deserve calm. Choose your own colors and the ink picks its mathematical opposite, so everything stays readable. Code turns into copyable blocks, LaTeX turns into real math, tasks tick off, and photos sit right inside your text.</dd>
     <dt>Yours alone</dt><dd>Nothing is uploaded. Your notes live on your device, and with a passphrase they are encrypted there too.</dd>
   </dl>
   <div class="by">Made with care by Pradhyum Bajpai.</div>
-  <p class="sig">Keep what you know. Know what you keep.</p>
+  <p class="sig">Keep what matters. Make it stone.</p>
 </div></div>
 <input type="file" id="fText" accept=".txt,.md,.markdown,.log,.csv,.json,text/*" multiple hidden>
 <input type="file" id="fImg" multiple hidden>
@@ -204,7 +222,7 @@ function renderList(){
  var q=$('q').value.trim().toLowerCase(),rows=search(ordered(),q);
  $('list').innerHTML=rows.length?rows.map(function(n){
   var op=n.id===cur||n.pinned?1:Math.max(.45,ret(n));
-  return '<li><button class="item'+(n.id===cur?' on':'')+'" data-id="'+n.id+'" style="opacity:'+op+'" title="Last seen '+when(n,n.seen).toLowerCase()+'"><h3><span>'+(n.pinned?'■ ':'')+esc(n.title||'Untitled')+'</span></h3><p>'+esc(n.body.slice(0,140)||(n.images.length?'Attachments only':'No text yet'))+'</p><small>Saved '+stamp(n.saved||n.updated)+' · '+Math.round(ret(n)*100)+'% recall'+(n.images.length?' · '+n.images.length+(n.images.length>1?' items':' item'):'')+'</small></button></li>'}).join('')
+  return '<li><button class="item'+(n.id===cur?' on':'')+'" data-id="'+n.id+'" style="opacity:'+op+'" title="Last seen '+when(n,n.seen).toLowerCase()+'"><h3><span>'+(n.pinned?'■ ':'')+esc(n.title||'Untitled')+'</span></h3><p>'+esc(n.body.replace(/\[\[att:[a-z0-9]+\]\]/g,'').trim().slice(0,140)||(n.images.length?'Attachments only':'No text yet'))+'</p><small>Saved '+stamp(n.saved||n.updated)+' · '+Math.round(ret(n)*100)+'% recall'+(n.images.length?' · '+n.images.length+(n.images.length>1?' items':' item'):'')+'</small></button></li>'}).join('')
   :'<li class="none">'+(q?'No notes match that search.':mode==='remember'?'Nothing is fading yet. Come back after a few days.':'No notes yet. Start one, open a file, or paste.')+'</li>';
 }
 function counts(){var b=$('body').value.trim(),w=b?b.split(/\s+/).length:0;$('words').textContent=w+(w===1?' word':' words');$('chars').textContent=$('body').value.length+' characters'}
@@ -220,7 +238,7 @@ function open(id,show){
 }
 function make(title,body){var t=Date.now(),n={id:uid(),title:title,body:body,images:[],pinned:false,updated:t,seen:t,views:0,saved:t};notes.unshift(n);save();return n}
 function create(title,body,focus){var n=make(title||'',body||'');$('q').value='';open(n.id,true);if(focus)$('title').focus()}
-function edit(){var n=get(cur);if(!n)return;n.title=$('title').value;n.body=$('body').value;n.updated=Date.now();counts();clearTimeout(timer);if(!filled(n)){tick();renderList();return}$('saved').textContent='Saving…';timer=setTimeout(function(){save();renderList()},350)}
+function edit(){var n=get(cur);if(!n)return;n.title=$('title').value;n.body=$('body').value;n.updated=Date.now();counts();live();clearTimeout(timer);if(!filled(n)){tick();renderList();return}$('saved').textContent='Saving…';timer=setTimeout(function(){save();renderList()},350)}
 
 function shrink(f,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.7))};im.src=r.result};r.readAsDataURL(f)}
 function addImg(f){if(!get(cur))create('','',false);var id=cur;shrink(f,function(u){var n=get(id);if(!n)return;n.images.push(u);n.updated=Date.now();save();if(cur===id)renderShots();renderList()})}
@@ -324,7 +342,7 @@ $('theme').onclick=function(){rot+=180;this.style.transform='rotate('+rot+'deg)'
  var x=document.documentElement.getAttribute('data-theme'),d=x?x==='dark':matchMedia('(prefers-color-scheme: dark)').matches,y=d?'light':'dark';theme(y);try{localStorage.setItem(TK,y)}catch(e){}};
 $('aboutBtn').onclick=function(){var a=$('about');a.hidden=false;Array.prototype.forEach.call(a.querySelectorAll('h2,.lead,dt,dd,.by,.sig'),function(e,i){e.style.animationDelay=(.1+i*.07)+'s'})};
 $('shareBtn').onclick=function(){if(get(cur))preview(cur)};
-function swap(){var g=document.querySelector('.page');g.classList.remove('swap');void g.offsetWidth;g.classList.add('swap')}
+function swap(){caret=null;var g=document.querySelector('.page');g.classList.remove('swap');void g.offsetWidth;g.classList.add('swap')}
 function intro(){var l=$('list');l.classList.add('intro');Array.prototype.forEach.call(l.children,function(e,i){e.style.animationDelay=Math.min(i,10)*55+'ms'});setTimeout(function(){l.classList.remove('intro')},1600)}
 
 $('lockBtn').onclick=function(){
@@ -336,7 +354,7 @@ $('lockBtn').onclick=function(){
 function start(){var raw=null;try{raw=localStorage.getItem(EK)}catch(e){}
  if(!raw){load();boot();return}
  var o=JSON.parse(raw);
- dlg('<h2>KENOTE is locked</h2><label class="fld">Passphrase<input type="password" id="up" autocomplete="current-password"></label><p id="ue"></p><div class="acts"><button class="btn" id="ug">Unlock</button></div>',true);
+ dlg('<h2>STANOTES is locked</h2><label class="fld">Passphrase<input type="password" id="up" autocomplete="current-password"></label><p id="ue"></p><div class="acts"><button class="btn" id="ug">Unlock</button></div>',true);
  var go=function(){var sl=unb64(o.s);derive($('up').value,sl).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(o.i)},k,unb64(o.d)).then(function(pt){notes=JSON.parse(new TextDecoder().decode(pt));ck=k;salt=sl;closeDlg();boot()})}).catch(function(){$('ue').textContent='That passphrase did not work.'})};
  $('ug').onclick=go;$('up').onkeydown=function(e){if(e.key==='Enter')go()};$('up').focus()}
 
@@ -375,25 +393,100 @@ $('shots').addEventListener('dblclick',function(e){var c=e.target.closest('.shot
 $('list').addEventListener('dblclick',function(e){var b=e.target.closest('.item');if(b)preview(b.dataset.id)});
 
 function blobOf(u){var p=u.split(','),m=(p[0].match(/:(.*?);/)||[])[1]||'',b=atob(p[1]),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:m})}
-function dl(data,name){if(!window.claude)return say2('Saving files is not available here');
- claude.use('downloads').then(function(d){if(!d)return say2('Saving files is not available here');return d.save({filename:name,data:data}).then(function(){say2('Saved '+name)})}).catch(function(e){say2(e&&e.code==='declined'?'Save cancelled':e&&e.code==='rejected_extension'?'This file type cannot be saved from here':'Could not save '+name)})}
-function viewItem(it){var h='<h2>'+esc(it.name)+'</h2>';
+function anchor(data,name){try{var u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(u)},8000);return true}catch(e){return false}}
+function hosted(data,name){if(!window.claude||!claude.use)return say2('Hosted links need the claude.ai viewer');
+ claude.use('assets').then(function(a){if(!a)return say2('Hosted links are only available to the page owner');say2('Uploading…');
+  return a.upload(data).then(function(r){$('hv').innerHTML='<p class="tx">Link ready. Anyone who can open this page can open this file, so remove it when you are done.</p><div class="acts"><a class="btn" href="'+esc(r.url)+'" target="_blank" rel="noopener">Open '+esc(name)+'</a><button class="btn" id="hr">Remove link</button></div>';say2('');
+   $('hr').onclick=function(){a.delete(r.id).then(function(){$('hv').innerHTML='';say2('Link removed')},function(){say2('Could not remove it')})}})}).catch(function(e){say2(e&&e.message?e.message:'Upload failed')})}
+function helper(data,name){var ext=name.split('.').pop().toLowerCase(),u=URL.createObjectURL(data),txt=ext==='txt'||ext==='md';
+ dlg('<h2>Save '+esc(name)+'</h2><p class="tx">Your view blocks automatic saving. Pick whichever option works here.</p><div class="acts"><button class="btn" id="h1">Browser download</button><button class="btn" id="h2">Share or save to device</button><button class="btn" id="h3">Open in new tab</button><button class="btn" id="h4">Make a hosted link</button>'+(txt?'<button class="btn" id="h5">Copy text</button>':'')+'</div><p class="tx" id="dm"></p><div id="hv"></div><div id="hp"></div>');
+ $('h1').onclick=function(){say2(anchor(data,name)?'Download requested. If nothing was saved, try another option.':'Browser download is blocked in this view.')};
+ $('h2').onclick=function(){var f=new File([data],name,{type:data.type});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:name}).then(function(){say2('Done')},function(e){say2(e&&e.name==='AbortError'?'Cancelled':'The share sheet is blocked in this view')});else say2('Sharing files is not supported in this view')};
+ $('h3').onclick=function(){var w=null;try{w=window.open(u,'_blank')}catch(e){}say2(w?'Opened in a new tab. Use its save option.':'New tabs are blocked in this view')};
+ $('h4').onclick=function(){hosted(data,name)};
+ if(txt)$('h5').onclick=function(){data.text().then(function(t){if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){say2('Text copied. Paste it anywhere.')},function(){say2('Copy is blocked here')})})};
+ if(ext==='png'||ext==='jpg'){var fr=new FileReader();fr.onload=function(){if($('hp'))$('hp').innerHTML='<p class="tx">Or right-click, or press and hold, the image and choose Save image.</p><img src="'+fr.result+'" alt="" style="max-width:100%">'};fr.readAsDataURL(data)}
+ else if(ext==='pdf')$('hp').innerHTML='<iframe title="PDF" src="'+u+'" style="width:100%;height:50vh;border:2px solid var(--ink)"></iframe>'}
+function dl(data,name){say2('Preparing '+name+'…');
+ var other=function(){var ok=anchor(data,name),alone=location.protocol==='file:'||window.top===window;if(ok&&alone)say2('Downloaded '+name);else helper(data,name)};
+ if(!window.claude||!claude.use)return other();
+ claude.use('downloads').then(function(d){if(!d)return other();return d.save({filename:name,data:data}).then(function(){say2('Saved '+name)})}).catch(function(e){var c=e&&e.code;if(c==='declined')say2('Save cancelled');else if(c==='rejected_extension')say2('This file type cannot be saved from here');else if(c==='too_large')say2('That file is too large to save');else other()})}
+var NL=String.fromCharCode(10),tries=0,lt=null,caret=null,TSK=/^\s*(?:[-*]\s*)?\[( |x|X)\]\s+(.*)$/,TEX=/\\(frac|sqrt|sum|int|prod|lim|alpha|beta|gamma|delta|theta|lambda|mu|pi|sigma|omega|infty|cdot|times|leq|geq|neq|approx|partial|nabla|begin|end|left|right|mathbb|mathrm|text|vec|hat|bar|log|sin|cos|tan)\b/;
+var CS=[/[;{}]\s*$/,/=>|===?|!==?|\+\+|&&|\|\|/,/^\s*(def|class|function|const|let|var|import|from|return|public|private|static|void|elif|else|try|catch|package|using)\b[^.]*[(){}\[\]=;<>]|^\s*(SELECT|INSERT|UPDATE|DELETE|CREATE)\b.*\b(FROM|INTO|TABLE|SET|WHERE)\b|^\s*#include/,/\b(console|System|printf|println|print|echo|document|window)[.(]/,/^\s*<\/?[a-zA-Z][^>]*>/,/^\s*(\/\/|\/\*|\*\/|#!)/,/\w+\([^()]*\)\s*(\{|:)?\s*$/,/^\s*(if|for|while)\s*\(.*\)/,/^( {2,}|\t)\S/];
+function isCodeLine(t){return CS.some(function(r){return r.test(t)})}
+function looksCode(b){if(b.some(function(t){return TEX.test(t)}))return false;
+ if(b.length===1){var t=b[0];return t.length>3&&(CS.slice(1,8).some(function(r){return r.test(t)})||/[=(].*;\s*$/.test(t))}
+ var k=b.filter(isCodeLine).length;return k>=2&&k/b.length>=.6}
+function guess(b){var j=b.join(NL);
+ if(/<\/?[a-z][^>]*>/i.test(j))return 'html';
+ if(/\bSELECT\b[\s\S]*\bFROM\b|INSERT INTO|CREATE TABLE/i.test(j))return 'sql';
+ if(/=>|\bconst\b|\blet\b|\bfunction\b|console\./.test(j))return 'javascript';
+ if(/\bdef\b|\belif\b|^\s*print\(/m.test(j))return 'python';
+ if(/#include|\bint main\b|printf|std::/.test(j))return 'c / c++';
+ if(/public (static |class )|System\.out/.test(j))return 'java';
+ return 'code'}
+function code(t,l){return '<div class="cb"><div class="ch"><span>'+esc(l||'code')+'</span><button class="cp">Copy</button></div><pre><code>'+esc(t)+'</code></pre></div>'}
+function inl(t){return esc(t).replace(/`([^`]+)`/g,function(m,c){return '<code>'+c+'</code>'})}
+function lineHtml(t,idx){var m=TSK.exec(t);
+ if(m){var on=m[1]!==' ';return '<label class="tk"><input type="checkbox" data-l="'+idx+'"'+(on?' checked':'')+'><span'+(on?' class="dn"':'')+'>'+inl(m[2])+'</span></label>'}
+ if(TEX.test(t)&&t.indexOf(KS)<0)return KS+KS+esc(t)+KS+KS;
+ return inl(t)}
+function att(it,ia){var nm=esc(it.name);
+ if(it.t==='img')return '<figure class="ph '+(it.al||'full')+'" data-id="'+it.id+'"><img src="'+it.d+'" alt="'+nm+'">'+(ia?'<figcaption><button data-a="left">Left</button><button data-a="full">Full</button><button data-a="right">Right</button><button data-a="dl">Download</button><button data-a="rm">Remove</button></figcaption>':'')+'</figure>';
+ var sub=it.t==='url'?esc(it.d):esc(it.m||'file')+' · '+kb(it.z||0);
+ return '<div class="fc" data-id="'+it.id+'"><b>'+(it.t==='url'?'Link · ':'')+nm+'</b><span>'+sub+'</span>'+(ia?'<div class="fb">'+(it.t==='url'?'<a class="btn" href="'+esc(it.d)+'" target="_blank" rel="noopener noreferrer">Open</a>':'<button class="btn" data-a="open">Open</button><button class="btn" data-a="dl">Download</button>')+'<button class="btn" data-a="rm">Remove</button></div>':'')+'</div>'}
+function rich(body,n,used,ia){var L=body.split(NL),out=[],i=0;
+ while(i<L.length){var ln=L[i].trim(),j,buf,m;
+  if(ln.indexOf('```')===0){j=i+1;buf=[];while(j<L.length&&L[j].trim().indexOf('```')!==0){buf.push(L[j]);j++}out.push(code(buf.join(NL),ln.slice(3).trim()));i=j+1;continue}
+  m=/^\[\[att:([a-z0-9]+)\]\]$/.exec(ln);
+  if(m){var it=n.images.filter(function(x){return x.id===m[1]})[0];if(it){used[it.id]=1;out.push(att(it,ia))}i++;continue}
+  if(ln===''){i++;continue}
+  j=i;buf=[];while(j<L.length&&L[j].trim()!==''&&L[j].trim().indexOf('```')!==0&&!/^\[\[att:/.test(L[j].trim())){buf.push(L[j]);j++}
+  if(looksCode(buf)&&!buf.some(function(t){return TSK.test(t)}))out.push(code(buf.join(NL),guess(buf)));
+  else{var h='',pend=[];buf.forEach(function(t,k){if(TSK.test(t)){if(pend.length){h+='<p>'+pend.join('<br>')+'</p>';pend=[]}h+=lineHtml(t,i+k)}else pend.push(lineHtml(t,i+k))});if(pend.length)h+='<p>'+pend.join('<br>')+'</p>';out.push(h)}
+  i=j}
+ return out.join('')}
+function renderBody(n,ia){var used={},h=rich(n.body,n,used,ia),rest=n.images.filter(function(x){return !used[x.id]});return h+rest.map(function(x){return att(x,ia)}).join('')}
+function typeset(el){if(window.MathJax&&MathJax.typesetPromise){tries=0;MathJax.typesetPromise([el]).catch(function(){})}else if(tries++<10)setTimeout(function(){if(document.body.contains(el))typeset(el)},600)}
+function renderLive(){var n=get(cur),el=$('live');el.innerHTML=n?renderBody(n,true):'';if(n)typeset(el)}
+function renderShots(){$('shots').innerHTML='';renderLive()}
+function live(){clearTimeout(lt);lt=setTimeout(renderLive,240)}
+function addTo(id,it){var n=get(id);if(!n)return;it.id=uid();it.al='full';n.images.push(it);var tok=NL+'[[att:'+it.id+']]'+NL;
+ if(cur===id){var ta=$('body'),p=caret!==null&&caret<=ta.value.length?caret:ta.value.length;ta.value=ta.value.slice(0,p)+tok+ta.value.slice(p);n.body=ta.value;caret=null}else n.body+=tok;
+ n.updated=Date.now();save();if(cur===id){renderShots();counts()}renderList()}
+$('body').addEventListener('blur',function(){caret=this.selectionStart});
+$('body').addEventListener('paste',function(e){var t=e.clipboardData&&e.clipboardData.getData('text');if(!t||t.indexOf('```')>-1)return;var L=t.split(NL).filter(function(x){return x.trim()});
+ if(L.length&&looksCode(L)&&!L.some(function(x){return TSK.test(x)})){e.preventDefault();this.setRangeText(NL+'```'+guess(L)+NL+t.replace(/\s+$/,'')+NL+'```'+NL,this.selectionStart,this.selectionEnd,'end');this.dispatchEvent(new Event('input'))}});
+$('taskBtn').onclick=function(){if(!get(cur))create('','',false);var ta=$('body');ta.focus();var p=ta.selectionStart,ls=p?ta.value.lastIndexOf(NL,p-1)+1:0;ta.setRangeText('- [ ] ',ls,ls,'end');ta.dispatchEvent(new Event('input'))};
+document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var c=b.closest('.cb').querySelector('code').textContent;if(navigator.clipboard)navigator.clipboard.writeText(c).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)},function(){b.textContent='Select and copy'})});
+$('live').addEventListener('click',function(e){var b=e.target.closest('button[data-a]');if(!b)return;var a=b.dataset.a,f=b.closest('[data-id]'),n=get(cur);if(!f||!n)return;
+ var it=n.images.filter(function(x){return x.id===f.dataset.id})[0];if(!it)return;
+ if(a==='dl')return dlItem(it);if(a==='open')return viewItem(it);
+ if(a==='rm'){n.images=n.images.filter(function(x){return x!==it});n.body=n.body.split(NL).filter(function(l){return l.trim()!=='[[att:'+it.id+']]'}).join(NL);$('body').value=n.body}else it.al=a;
+ n.updated=Date.now();save();renderLive();renderList();counts()});
+$('live').addEventListener('change',function(e){var c=e.target;if(!c.dataset||c.dataset.l==null)return;var n=get(cur),L=n.body.split(NL),k=+c.dataset.l;
+ L[k]=L[k].replace(/\[( |x|X)\]/,function(m,v){return v===' '?'[x]':'[ ]'});n.body=L.join(NL);$('body').value=n.body;n.updated=Date.now();save();renderLive();renderList()});
+$('live').addEventListener('dblclick',function(e){var im=e.target.closest('.ph img');if(!im)return;var n=get(cur),id=im.closest('[data-id]').dataset.id,it=n.images.filter(function(x){return x.id===id})[0];if(it)viewItem(it)});
+
+function txtOf(u){var p=u.split(','),b=atob(p[1]),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new TextDecoder().decode(a)}
+function dlItem(it){dl(blobOf(it.d),it.t==='img'?it.name.replace(/\.[^.]+$/,'')+'.jpg':it.name)}
+function viewItem(it){var h='<h2>'+esc(it.name)+'</h2>',m=it.m||'',tt=it.t==='file'&&(/^text\//.test(m)||/json|xml|javascript/.test(m)||/\.(txt|md|csv|json|log|js|py|html|css|c|cpp|java|sql|tex)$/i.test(it.name));
  if(it.t==='img')h+='<img src="'+it.d+'" alt="" style="max-width:100%">';
  else if(it.t==='url')h+='<p class="tx"><a href="'+esc(it.d)+'" target="_blank" rel="noopener noreferrer">'+esc(it.d)+'</a></p>';
- else h+='<p class="tx">'+esc(it.m||'File')+' · '+kb(it.z||0)+'</p><div class="acts"><button class="btn" id="sv">Save file</button></div>';
- dlg(h+'<p class="tx" id="dm"></p>');if($('sv'))$('sv').onclick=function(){dl(blobOf(it.d),it.name)}}
-function md(t){return t.split('```').map(function(p,i){
- if(i%2){var nl=p.indexOf(String.fromCharCode(10)),l=nl>-1?p.slice(0,nl).trim():'',c=nl>-1?p.slice(nl+1):p;
-  return '<div class="cb"><div class="ch"><span>'+esc(l||'code')+'</span><button class="cp">Copy</button></div><pre><code>'+esc(c.trimEnd())+'</code></pre></div>'}
- return esc(p).replace(/`([^`]+)`/g,function(m,c){return '<code>'+c+'</code>'}).split(String.fromCharCode(10)).join('<br>')}).join('')}
-function preview(id){var n=get(id);if(!n)return;
- var at=n.images.map(function(it){return it.t==='img'?'<img src="'+it.d+'" alt="" style="width:160px">':'<span class="btn">'+(it.t==='url'?'<a href="'+esc(it.d)+'" target="_blank" rel="noopener noreferrer">'+esc(it.name)+'</a>':esc(it.name))+'</span>'}).join('');
- dlg('<div class="pv"><div id="pc"><h2>'+esc(n.title||'Untitled')+'</h2><div class="tx">'+md(n.body)+'</div><div class="at">'+at+'</div></div><p class="tx"><b>Share or download</b></p><div class="acts"><button class="btn" id="sh">Share</button><button class="btn" id="px">PNG</button><button class="btn" id="pf">PDF</button><button class="btn" id="pt">Text</button></div><p class="tx" id="dm"></p></div>');
- if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([$('pc')]).catch(function(){});
- var tx=(n.title?n.title+String.fromCharCode(10,10):'')+n.body,fn=(n.title||'note').replace(/[^\w\- ]+/g,'').trim()||'note';
- $('pc').onclick=function(e){var b=e.target.closest('.cp');if(!b)return;var c=b.closest('.cb').querySelector('code').textContent;if(navigator.clipboard)navigator.clipboard.writeText(c).then(function(){b.textContent='Copied'},function(){b.textContent='Select and copy'})};
- $('sh').onclick=function(){var cp=function(){if(navigator.clipboard)navigator.clipboard.writeText(tx).then(function(){say2('Note text copied to the clipboard')},function(){say2('Sharing is not available here')});else say2('Sharing is not available here')};
-  if(navigator.share)navigator.share({title:n.title||'Note',text:tx}).catch(cp);else cp()};
+ else if(tt){var x='';try{x=txtOf(it.d)}catch(e){}h+=code(x.slice(0,60000),it.name.split('.').pop())}
+ else if(m==='application/pdf')h+='<iframe title="PDF" src="'+URL.createObjectURL(blobOf(it.d))+'" style="width:100%;height:60vh;border:2px solid var(--ink)"></iframe>';
+ else h+='<p class="tx">'+esc(m||'File')+' · '+kb(it.z||0)+'. This type cannot be shown here, but you can download it.</p>';
+ if(it.t!=='url')h+='<div class="acts"><button class="btn" id="sv">Download</button></div>';
+ dlg(h+'<p class="tx" id="dm"></p>');if($('sv'))$('sv').onclick=function(){dlItem(it)}}
+function plain(n){return(n.title?n.title+NL+NL:'')+n.body.split(NL).filter(function(l){return !/^\s*\[\[att:[a-z0-9]+\]\]\s*$/.test(l)}).join(NL)}
+function maths(n){var o=n.body.split(KS+KS).join(KS).split(KS).filter(function(x,i){return i%2&&x.trim()});n.body.split(NL).forEach(function(l){if(TEX.test(l)&&l.indexOf(KS)<0)o.push(l.trim())});return o}
+function preview(id){var n=get(id);if(!n)return;var fn=(n.title||'note').replace(/[^\w\- ]+/g,'').trim()||'note',tx=plain(n);
+ dlg('<div class="pv"><div id="pc"><h2>'+esc(n.title||'Untitled')+'</h2><div class="tx">'+renderBody(n,false)+'</div></div><p class="tx"><b>Copy</b></p><div class="acts"><button class="btn" id="c1">Copy text</button><button class="btn" id="c2">Copy code</button><button class="btn" id="c3">Copy LaTeX</button></div><p class="tx"><b>Download</b></p><div class="acts"><button class="btn" id="pt">Text (.txt)</button><button class="btn" id="pf">PDF (.pdf)</button><button class="btn" id="px">PNG (.png)</button></div><p class="tx" id="dm"></p></div>');
+ typeset($('pc'));
+ var cpy=function(t,ok){if(!t)return say2('Nothing to copy');if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){say2(ok)},function(){say2('Copy is blocked here. Select the text and copy it.')});else say2('Copy is not available here')};
+ $('c1').onclick=function(){cpy(tx,'Text copied')};
+ $('c2').onclick=function(){var c=[].map.call($('pc').querySelectorAll('.cb code'),function(x){return x.textContent});cpy(c.join(NL+NL),'Code copied')};
+ $('c3').onclick=function(){cpy(maths(n).join(NL),'LaTeX copied')};
  $('pt').onclick=function(){dl(new Blob([tx],{type:'text/plain'}),fn+'.txt')};
  var snap=function(cb){if(!window.html2canvas)return say2('Export tools are still loading. Try again in a moment.');say2('Rendering…');
   html2canvas($('pc'),{backgroundColor:getComputedStyle(document.documentElement).getPropertyValue('--paper').trim()||'#ffffff',scale:2}).then(function(c){say2('');cb(c)},function(){say2('Could not render this note')})};
@@ -401,7 +494,7 @@ function preview(id){var n=get(id);if(!n)return;
  $('pf').onclick=function(){snap(function(c){var J=window.jspdf&&window.jspdf.jsPDF;if(!J)return say2('PDF tool is still loading');var w=c.width/2,h=c.height/2,pdf=new J({orientation:w>h?'l':'p',unit:'px',format:[w,h]});pdf.addImage(c.toDataURL('image/png'),'PNG',0,0,w,h);dl(pdf.output('blob'),fn+'.pdf')})}}
 function boot(){
 notes.forEach(function(n){n.images=(n.images||[]).map(function(s,i){return typeof s==='string'?{id:uid(),t:'img',name:'photo',d:s,x:24+i*34,y:120+i*34}:s});n.seen=n.seen||n.updated;n.views=n.views||1;n.saved=n.saved||n.updated});notes=notes.filter(filled);
-if(!notes.length){notes=[{id:uid(),title:'Start here',pinned:true,images:[],updated:Date.now(),seen:Date.now(),views:1,saved:Date.now(),body:'Type, paste, or drop a .txt or .md file anywhere on this page.\n\nPaste a photo with Ctrl + V, or use Attach for any file and Link for a web address, then drag the cards anywhere on the note. Double-click a note in the list for the full view with LaTeX math between dollar signs and code blocks.\n\nEvery note shows a recall %, based on the forgetting curve: the longer since you opened it, the lower it falls. Choose REMEMBERME to resurface notes you haven’t seen in a while.\n\nAlt + N starts a new note. Tap the KEN NOTE name in About to see where it comes from.'}];save()}
+if(!notes.length){notes=[{id:uid(),title:'Start here',pinned:true,images:[],updated:Date.now(),seen:Date.now(),views:1,saved:Date.now(),body:'Type, paste, or drop a .txt or .md file anywhere on this page.\n\nPaste a photo with Ctrl + V, or use Attach for any file and Link for a web address, and it lands inside your text. Code turns into copyable blocks by itself, LaTeX turns into math, and lines like - [ ] buy milk become checkboxes.\n\nEvery note shows a recall %, based on the forgetting curve: the longer since you opened it, the lower it falls. Choose MEMORECALL to resurface notes you haven’t seen in a while.\n\nAlt + N starts a new note. Open About to see where the name comes from.'}];save()}
 var f=sorted()[0];open(f?f.id:null,false);setInterval(tick,1000);
 $('app').dataset.view=matchMedia('(min-width:761px)').matches?'edit':'list';intro();}
 start();
